@@ -25,7 +25,7 @@ class CourseFactory extends Factory
             'tagline' => $this->faker->sentence,
             'title' => $this->faker->words(5, true),
             'description' => $this->faker->sentence(),
-            'image' => 'image.png',
+            'image_name' => 'image.png',
             'learnings' => ['Learn A', 'Learn B', 'Learn C'],
         ];
     }

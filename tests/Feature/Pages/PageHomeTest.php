@@ -15,7 +15,7 @@ it('shows courses overview', function () {
     $thirdCourse = Course::factory()->released()->create();
 
     // Act & Assert
-    get(route('home'))
+    get(route('pages.home'))
         ->assertSeeText([
             $firstCourse->title,
             $firstCourse->description,
@@ -32,7 +32,7 @@ it('shows only released courses', function () {
     $unreleasedCourse = Course::factory()->create();
 
     // Act & Assert
-    get(route('home'))
+    get(route('pages.home'))
         ->assertSeeText([
             $releasedCourse->title,
         ])->assertDontSeeText([
@@ -47,7 +47,7 @@ it('shows courses by release date', function () {
     $latestCourse = Course::factory()->create(['title' => 'Course B', 'released_at' => Carbon::now()]);
 
     // Act & Assert
-    get(route('home'))
+    get(route('pages.home'))
         ->assertSeeTextInOrder([
             $latestCourse->title,
             $olderCourse->title,
