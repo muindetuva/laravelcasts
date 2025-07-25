@@ -1,8 +1,8 @@
 # LaravelCasts - Todos
 
 ## Guest can
-* See courses overview(page)
-* See course detials(page)
+* See courses overview(page) ✅
+* See course details(page)
 * Purchase a course
 
 ## Member can
