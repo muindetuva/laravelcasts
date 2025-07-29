@@ -4,15 +4,13 @@ use App\Models\Course;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Sequence;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
 
-uses(RefreshDatabase::class);
 
 it('cannot be accessed by guest', function () {
     // Act & Assert
-    get(route('dashboard'))
+    get(route('pages.dashboard'))
         ->assertRedirect(route('login'));
 });
 
@@ -27,9 +25,9 @@ it('lists purchased courses', function () {
         ->create();
 
     // Act & Assert
-    $this->actingAs($user);
+    loginAsUser($user);
 
-    get(route('dashboard'))
+    get(route('pages.dashboard'))
         ->assertOk()
         ->assertSeeText([
             'Course A',
@@ -39,13 +37,13 @@ it('lists purchased courses', function () {
 });
 
 it('does not list other courses', function () {
-    $user = User::factory()->create();
+    // Arrange
     $course = Course::factory()->create();
 
     // Act & Assert
-    $this->actingAs($user);
+    loginAsUser();
 
-    get(route('dashboard'))
+    get(route('pages.dashboard'))
         ->assertOk()
         ->assertDontSeeText([
             $course->title,
@@ -63,9 +61,9 @@ it('show latest purchased course first', function () {
     $user->courses()->attach($lastPurchasedCourse, ['created_at' => Carbon::now()]);
 
     // Act & Assert
-    $this->actingAs($user);
+    loginAsUser($user);
 
-    get(route('dashboard'))
+    get(route('pages.dashboard'))
         ->assertOk()
         ->assertSeeInOrder([
             $lastPurchasedCourse->title,
@@ -80,9 +78,9 @@ it('includes link to product videos', function () {
         ->create();
 
     // Act & Assert
-    $this->actingAs($user);
+    loginAsUser($user);
 
-    get(route('dashboard'))
+    get(route('pages.dashboard'))
         ->assertOk()
         ->assertSeeText('Watch videos')
         ->assertSee(route('page.course-videos', Course::first()));
