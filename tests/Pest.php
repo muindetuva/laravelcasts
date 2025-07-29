@@ -13,6 +13,7 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+
 use function Pest\Laravel\actingAs;
 
 pest()->extend(Tests\TestCase::class)
@@ -45,7 +46,7 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function loginAsUser(User $user = null): User
+function loginAsUser(?User $user = null): User
 {
     $user = $user ?? User::factory()->create();
     actingAs($user);

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Factories\Sequence;
 
 use function Pest\Laravel\get;
 
-
 it('cannot be accessed by guest', function () {
     // Act & Assert
     get(route('pages.dashboard'))

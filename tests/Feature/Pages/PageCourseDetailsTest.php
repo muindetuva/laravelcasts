@@ -5,7 +5,6 @@ use App\Models\Video;
 
 use function Pest\Laravel\get;
 
-
 it('does not find unreleased course', function () {
     // Arrange
     $course = Course::factory()->create();
