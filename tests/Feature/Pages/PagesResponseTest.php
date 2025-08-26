@@ -25,3 +25,8 @@ it('gives back successful response from dashboard page', function () {
     get(route('pages.dashboard'))
         ->assertOk();
 });
+
+it('does not find Jetstreeam registration page', function () {
+    // Act & Assert
+    get('register')->assertNotFound();
+});
