@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Course;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +19,12 @@ class VideoFactory extends Factory
     public function definition(): array
     {
         return [
+            'course_id' => Course::factory(),
             'title' => $this->faker->word,
             'slug' => $this->faker->slug,
             'vimeo_id' => $this->faker->uuid,
             'description' => $this->faker->paragraph,
-            'duration' => $this->faker->numberBetween(1, 99),
+            'duration_in_min' => $this->faker->numberBetween(1, 99),
         ];
     }
 }
