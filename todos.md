@@ -8,7 +8,7 @@
 ## Member can
 * Log In(page) ✅ 
 * See purchased courses(page) ✅
-* Watch Purchased course(page)
+* Watch Purchased course(page) ✅
 
 ## Admin can
 * Tweet about a new course release
