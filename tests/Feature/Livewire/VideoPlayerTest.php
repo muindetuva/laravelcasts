@@ -19,6 +19,7 @@ it('shows details for given video', function () {
 
     $video = $course->videos->first();
 
+    loginAsUser();
     // Act & Assert
     Livewire::test(VideoPlayer::class, ['video' => $video])
         ->assertSeeText([
@@ -35,6 +36,7 @@ it('shows given video', function () {
 
     $video = $course->videos->first();
 
+    loginAsUser();
     // Act &Assert
     Livewire::test(VideoPlayer::class, ['video' => $video])
         ->assertSeeHtml('<iframe src="https://player.vimeo.com/video/'.$video->vimeo_id.'"');
@@ -45,6 +47,7 @@ it('shows list of all course videos', function () {
     // Arrange
     $course = createCourseAndVideos(videosCount: 3);
 
+    loginAsUser();
     // Act &Assert
     Livewire::test(VideoPlayer::class, ['video' => $course->videos()->first()])
         ->assertSee([
@@ -59,6 +62,7 @@ it('does not include route for current video', function () {
     // Arrange
     $course = createCourseAndVideos(videosCount: 3);
 
+    loginAsUser();
     // Act &Assert
     Livewire::test(VideoPlayer::class, ['video' => $course->videos()->first()])
         ->assertSee([
@@ -81,7 +85,10 @@ it('marks video as completed', function () {
     // Act
     loginAsUser($user);
     Livewire::test(VideoPlayer::class, ['video' => $course->videos()->first()])
-        ->call('markVideoAsCompleted');
+        ->assertMethodWired('markVideoAsCompleted')
+        ->call('markVideoAsCompleted')
+        ->assertMethodNotWired('markVideoAsCompleted')
+        ->assertMethodWired('markVideoAsNotCompleted');
 
     // Assert
     $user->refresh();
@@ -105,7 +112,10 @@ it('marks video as not completed', function () {
     // Act
     loginAsUser($user);
     Livewire::test(VideoPlayer::class, ['video' => $course->videos()->first()])
-        ->call('markVideoAsNotCompleted');
+        ->assertMethodWired('markVideoAsNotCompleted')
+        ->call('markVideoAsNotCompleted')
+        ->assertMethodNotWired('markVideoAsNotCompleted')
+        ->assertMethodWired('markVideoAsCompleted');
 
     // Assert
     $user->refresh();
