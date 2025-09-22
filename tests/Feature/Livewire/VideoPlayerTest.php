@@ -50,10 +50,22 @@ it('shows list of all course videos', function () {
         ->assertSee([
             ...$course->videos->pluck('title')->toArray(),
         ])->assertSeeHtml([
-            route('page.course-videos', $course->videos[0]),
             route('page.course-videos', $course->videos[1]),
             route('page.course-videos', $course->videos[2]),
         ]);
+});
+
+it('does not include route for current video', function () {
+    // Arrange
+    $course = createCourseAndVideos(videosCount: 3);
+
+    // Act &Assert
+    Livewire::test(VideoPlayer::class, ['video' => $course->videos()->first()])
+        ->assertSee([
+            ...$course->videos->pluck('title')->toArray(),
+        ])->assertDontSeeHtml(
+            route('page.course-videos', $course->videos()->first())
+        );
 });
 
 it('marks video as completed', function () {
