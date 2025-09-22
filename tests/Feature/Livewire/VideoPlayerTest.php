@@ -55,12 +55,10 @@ it('shows list of all course videos', function () {
         ->assertSee([
             'First Video',
             'Second Video',
-            'Third Video'
+            'Third Video',
         ])->assertSeeHtml([
             route('page.course-videos', Video::where('title', 'First Video')->first()),
             route('page.course-videos', Video::where('title', 'Second Video')->first()),
-            route('page.course-videos', Video::where('title', 'Third Video')->first())
+            route('page.course-videos', Video::where('title', 'Third Video')->first()),
         ]);
 });
-
-

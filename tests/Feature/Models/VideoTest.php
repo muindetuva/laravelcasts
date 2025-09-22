@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Course;
-use App\Models\User;
 use App\Models\Video;
 
 it('belongs to a course', function () {
@@ -11,7 +10,7 @@ it('belongs to a course', function () {
 
     // Act & Assert
     expect($video->course)
-       ->toBeInstanceOf(Course::class);
+        ->toBeInstanceOf(Course::class);
 });
 
 it('gives back readable video duration', function () {
