@@ -33,14 +33,14 @@ it('includes video player', function () {
 it('show first course video by default', function () {
     // Arrange
     $course = Course::factory()
-        ->has(Video::factory()->state(['title' => 'My video']))
+        ->has(Video::factory())
         ->create();
 
     // Act &Assert
     loginAsUser();
     get(route('page.course-videos', $course))
         ->assertOk()
-        ->assertSeeText('My video');
+        ->assertSee("<h3>{$course->videos()->first()->title}", false);
 
 });
 
