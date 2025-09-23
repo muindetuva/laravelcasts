@@ -54,8 +54,8 @@ it('shows list of all course videos', function () {
         ->assertSee([
             ...$course->videos->pluck('title')->toArray(),
         ])->assertSeeHtml([
-            route('page.course-videos', $course->videos[1]),
-            route('page.course-videos', $course->videos[2]),
+            route('page.course-videos', ['course' => $course, 'video' => $course->videos[1]]),
+            route('page.course-videos', ['course' => $course, 'video' => $course->videos[2]]),
         ]);
 });
 
