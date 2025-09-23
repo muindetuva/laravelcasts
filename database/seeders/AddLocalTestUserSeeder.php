@@ -14,11 +14,14 @@ class AddLocalTestUserSeeder extends Seeder
     public function run(): void
     {
         if (App::environment() === 'local') {
-            User::create([
+            $user = User::create([
                 'email' => 'test@test.com',
                 'name' => 'Alfred',
                 'password' => bcrypt('password'),
             ]);
+
+            $courses = App\Models\Course::all();
+            $user->purchasedCourses()->attach($courses);
         }
     }
 }
