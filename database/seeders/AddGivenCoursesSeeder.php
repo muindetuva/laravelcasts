@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
 
 namespace Database\Seeders;
 
@@ -18,6 +18,7 @@ class AddGivenCoursesSeeder extends Seeder
         }
 
         Course::create([
+            'paddle_product_id' => 'pro_01k5w0p8vvq498mrv2a2d8pe97',
             'slug' => Str::of('Laravel For Beginners')->slug(),
             'title' => 'Laravel For Beginners',
             'tagline' => 'Make your first steps as a Laravel dev.',
@@ -32,6 +33,7 @@ class AddGivenCoursesSeeder extends Seeder
         ]);
 
         Course::create([
+            'paddle_product_id' => 'pro_01k5w0p8vvq498mrv2a2d8pe97',
             'slug' => Str::of('Advanced Laravel')->slug(),
             'title' => 'Advanced Laravel',
             'tagline' => 'Level up as a Laravel developer.',
@@ -46,6 +48,7 @@ class AddGivenCoursesSeeder extends Seeder
         ]);
 
         Course::create([
+            'paddle_product_id' => 'pro_01k5w0p8vvq498mrv2a2d8pe97',
             'slug' => Str::of('TDD Laravel')->slug(),
             'title' => 'TDD Laravel',
             'tagline' => 'Give testing the importance it deserves',

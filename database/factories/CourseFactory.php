@@ -21,6 +21,7 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         return [
+            'paddle_product_id' => $this->faker->uuid,
             'slug' => $this->faker->slug(),
             'tagline' => $this->faker->sentence,
             'title' => $this->faker->words(5, true),

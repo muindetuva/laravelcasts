@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
 
 use App\Models\Course;
 use App\Models\Video;
@@ -42,5 +42,23 @@ it('shows course video count', function () {
     get(route('pages.course-details', $course))
         ->assertOk()
         ->assertSeeText('3 Videos');
+
+});
+
+it('includes paddle checkout button', function () {
+    // Arrange
+    config()->set('services.paddle.token', 'token');
+    $course = Course::factory()
+        ->released()
+        ->create([
+        'paddle_product_id' => 'product-id'
+    ]);
+
+    // Act &Assert
+    get(route('pages.course-details', $course))
+        ->assertOk()
+        ->assertSee('<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>', false)
+        ->assertSee('Paddle.Initialize({token: "token"});', false)
+        ->assertSee('<a href="#" class="paddle_button" data-items=\'[{"priceId": "pri_01k5w0qfccqsc6yk5nsg8vq6s8", "quantity": 1}]\'>Buy now</a>', false);
 
 });
