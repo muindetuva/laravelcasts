@@ -65,7 +65,7 @@ class HandlePaddlePurchase extends ProcessWebhookJob implements ShouldQueue
             $user->purchasedCourses()->syncWithoutDetaching($course);
 
             Mail::to($user->email)
-                ->send(new NewPurchaseMail);
+                ->send(new NewPurchaseMail($course));
         }
 
     }

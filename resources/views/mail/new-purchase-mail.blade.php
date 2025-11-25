@@ -1,10 +1,10 @@
 <x-mail::message>
-# Introduction
+# Thanks for purchasing {{ $course->title }}
 
-The body of your message.
+If this is your first purchase on {{ config('app.name') }}, then a new account was created for you and you just need to reset your password
 
-<x-mail::button :url="''">
-Button Text
+<x-mail::button :url="route('login')">
+    Login
 </x-mail::button>
 
 Thanks,<br>
