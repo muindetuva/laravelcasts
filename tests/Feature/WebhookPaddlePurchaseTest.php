@@ -1,8 +1,8 @@
 <?php
 
 use App\Jobs\HandlePaddlePurchase;
-use Spatie\WebhookClient\Models\WebhookCall;
 use Illuminate\Support\Facades\Queue;
+use Spatie\WebhookClient\Models\WebhookCall;
 
 // Define the test secret key that matches what is configured in PADDLE_WEBHOOK_SECRET
 $testSigningSecret = 'Testblababla';
@@ -87,7 +87,7 @@ $payload = [
 function generatePaddleSignature(string $rawBody, string $secret): string
 {
     $timestamp = time();
-    $signedPayload = $timestamp . ':' . $rawBody;
+    $signedPayload = $timestamp.':'.$rawBody;
     $signature = hash_hmac('sha256', $signedPayload, $secret);
 
     return "t={$timestamp};h1={$signature}";
@@ -98,8 +98,9 @@ function transformHeaders(array $headers): array
     $server = [];
     foreach ($headers as $name => $value) {
         $name = strtr(strtoupper($name), '-', '_');
-        $server['HTTP_' . $name] = $value;
+        $server['HTTP_'.$name] = $value;
     }
+
     return $server;
 }
 
@@ -139,7 +140,7 @@ it('stores a paddle purchase request with a valid signature', function () use ($
 
 it('does not store invalid paddle purchase request', function () use ($payload) {
     $rawBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
-    $invalidSignature = 't=' . time() . ';h1=FAKESIGNATURETHATWILLNEVERMATCH';
+    $invalidSignature = 't='.time().';h1=FAKESIGNATURETHATWILLNEVERMATCH';
 
     $headers = [
         'Paddle-Event-Type' => 'transaction.completed',
@@ -191,7 +192,7 @@ it('does not dispatch job for invalid request', function () use ($payload) {
     Queue::fake();
 
     $rawBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
-    $invalidSignature = 't=' . time() . ';h1=FAKESIGNATURETHATWILLNEVERMATCH';
+    $invalidSignature = 't='.time().';h1=FAKESIGNATURETHATWILLNEVERMATCH';
 
     $headers = [
         'Paddle-Event-Type' => 'transaction.completed',

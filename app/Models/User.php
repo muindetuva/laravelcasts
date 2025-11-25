@@ -31,7 +31,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'paddle_customer_id'
+        'paddle_customer_id',
     ];
 
     /**

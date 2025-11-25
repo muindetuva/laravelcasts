@@ -1,4 +1,6 @@
-<?php /** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
+<?php
+
+/** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
 
 namespace Database\Seeders;
 

@@ -9,6 +9,7 @@ use Spatie\WebhookClient\WebhookConfig;
 class PaddleSignatureValidator implements SignatureValidator
 {
     private const SIGNATURE_HEADER = 'Paddle-Signature';
+
     public function isValid(Request $request, WebhookConfig $config): bool
     {
         // Get Paddle-Signature header and signing secret
@@ -22,7 +23,7 @@ class PaddleSignatureValidator implements SignatureValidator
 
         // Extract timestamp and signature from the header
         // Format: t=TIMESTAMP;h1=SIGNATURE
-        if(! preg_match('/t=([^,]+);h1=([^,]+)/', $signatureHeader, $matches)) {
+        if (! preg_match('/t=([^,]+);h1=([^,]+)/', $signatureHeader, $matches)) {
             return false;
         }
 
@@ -31,7 +32,7 @@ class PaddleSignatureValidator implements SignatureValidator
 
         // Build the signed payload: timestamp + colon (:) + raw body
         // The rawRequestBody here MUST be an exact, unformatted JSON string.
-        $signedPayload = $timestamp. ':' . $rawRequestBody;
+        $signedPayload = $timestamp.':'.$rawRequestBody;
 
         // Hash signed payload using HMAC SHA256 and the secret key
         $calculatedSignature = hash_hmac('sha256', $signedPayload, $signingSecret);

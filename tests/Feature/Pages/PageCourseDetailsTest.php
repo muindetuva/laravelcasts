@@ -1,4 +1,6 @@
-<?php /** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
+<?php
+
+/** @noinspection LaravelEloquentGuardedAttributeAssignmentInspection */
 
 use App\Models\Course;
 use App\Models\Video;
@@ -51,8 +53,8 @@ it('includes paddle checkout button', function () {
     $course = Course::factory()
         ->released()
         ->create([
-        'paddle_product_id' => 'product-id'
-    ]);
+            'paddle_product_id' => 'product-id',
+        ]);
 
     // Act &Assert
     get(route('pages.course-details', $course))

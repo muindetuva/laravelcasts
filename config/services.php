@@ -37,6 +37,6 @@ return [
 
     'paddle' => [
         'token' => env('PADDLE_TOKEN'),
-    ]
+    ],
 
 ];
