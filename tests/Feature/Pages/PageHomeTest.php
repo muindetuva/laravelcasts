@@ -87,3 +87,13 @@ it('includes courses links', function () {
         ]);
 
 });
+
+it('includes title', function () {
+    // Arrange
+    $expectedTitle = config('app.name') . ' - Home';
+
+    // Act &Assert
+    get(route('pages.home'))
+        ->assertOk()
+        ->assertSee("<title>$expectedTitle</title>", false);
+});

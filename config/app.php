@@ -1,6 +1,6 @@
 <?php
 
-use App\TwitterFacade;
+use App\Services\Twitter\TwitterFacade;
 use Illuminate\Support\Facades\Facade;
 
 return [

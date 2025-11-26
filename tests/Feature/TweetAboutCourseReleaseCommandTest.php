@@ -6,7 +6,6 @@ use App\Models\Course;
 
 it('tweets about release for provided course', function () {
     // Arrange
-    $this->withoutExceptionHandling();
     Twitter::fake();
     $course = Course::factory()->create();
 

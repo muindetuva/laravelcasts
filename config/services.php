@@ -40,4 +40,11 @@ return [
         'api_token' => env('PADDLE_API_TOKEN'),
     ],
 
+    'twitter' => [
+        'consumer_key' => env('TWITTER_API_KEY'),
+        'consumer_secret' => env('TWITTER_API_SECRET'),
+        'access_token' => env('TWITTER_ACCESS_TOKEN'),
+        'access_token_secret' => env('TWITTER_ACCESS_TOKEN_SECRET')
+    ]
+
 ];

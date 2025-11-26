@@ -1,3 +1,5 @@
+<x-guest-layout :page-title="config('app.name') . ' - Home'">
+
 @guest()
     <a href="{{ route('login') }}">Login</a>
 @else
@@ -12,3 +14,4 @@
     </a>
     <p>{{ $course->description }}</p>
 @endforeach
+</x-guest-layout>
