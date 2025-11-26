@@ -37,6 +37,7 @@ return [
 
     'paddle' => [
         'token' => env('PADDLE_TOKEN'),
+        'api_token' => env('PADDLE_API_TOKEN'),
     ],
 
 ];
