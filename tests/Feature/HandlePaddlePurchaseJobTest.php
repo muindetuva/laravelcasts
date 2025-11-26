@@ -12,7 +12,7 @@ const COURSE_PRODUCT_ID = 'pro_01gsz4t5hdjse780zja8vvr7jg';
 const CUSTOMER_ID = 'ctm_01hv6y1jedq4p1n0yqn5ba3ky4';
 const TEST_USER_EMAIL = 'test@test.at';
 const TEST_USER_NAME = 'Test User';
-const PADDLE_CUSTOMER_URL = 'https://api.paddle.com/customers/'.CUSTOMER_ID;
+const PADDLE_CUSTOMER_URL = 'https://sandbox-api.paddle.com/customers/'.CUSTOMER_ID;
 
 function mockCustomerFetch(string $email, string $name)
 {

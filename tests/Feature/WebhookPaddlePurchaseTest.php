@@ -90,7 +90,7 @@ function generatePaddleSignature(string $rawBody, string $secret): string
     $signedPayload = $timestamp.':'.$rawBody;
     $signature = hash_hmac('sha256', $signedPayload, $secret);
 
-    return "t={$timestamp};h1={$signature}";
+    return "ts={$timestamp};h1={$signature}";
 }
 
 function transformHeaders(array $headers): array

@@ -1,5 +1,8 @@
 <?php
 
+use App\TwitterFacade;
+use Illuminate\Support\Facades\Facade;
+
 return [
 
     /*
@@ -122,5 +125,10 @@ return [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+    // Alias
+    'aliases' => Facade::defaultAliases()->merge([
+        'Twitter' => TwitterFacade::class,
+    ])->toArray(),
 
 ];
